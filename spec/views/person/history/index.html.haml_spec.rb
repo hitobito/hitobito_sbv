@@ -1,4 +1,4 @@
-#  Copyright (c) 2012-2025, Schweizer Blasmusikverband. This file is part of
+#  Copyright (c) 2012-2026, Schweizer Blasmusikverband. This file is part of
 #  hitobito_sbv and licensed under the Affero General Public License version 3
 #  or later. See the COPYING file at the top-level directory or at
 #  https://github.com/hitobito/hitobito_sbv.
@@ -15,6 +15,7 @@ describe "person/history/index.html.haml" do
     assign(:roles, person.roles)
     assign(:person, person)
     assign(:participations_by_event_type, [])
+    allow(view).to receive(:history_sections_collapsed?).and_return(false)
     allow(controller).to receive_messages(current_user: current_user)
   end
 
