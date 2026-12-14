@@ -20,16 +20,18 @@ describe SongCountsController do
 
     it "exports csv" do
       get :index, params: {group_id: verein}, format: :csv
-      expect(flash[:notice]).to match(
-        /Export wird im Hintergrund gestartet und kann nach Fertigstellung auf der Jobübersicht/
+      expect(flash[:notice]).to include(
+        "Export wird im Hintergrund gestartet und kann nach Fertigstellung " \
+        'auf der Übersicht "Exporte und Aufgaben"'
       )
       expect(response).to redirect_to group_concerts_path(verein)
     end
 
     it "exports xlsx" do
       get :index, params: {group_id: group}, format: :xlsx
-      expect(flash[:notice]).to match(
-        /Export wird im Hintergrund gestartet und kann nach Fertigstellung auf der Jobübersicht/
+      expect(flash[:notice]).to include(
+        "Export wird im Hintergrund gestartet und kann nach Fertigstellung " \
+        'auf der Übersicht "Exporte und Aufgaben"'
       )
       expect(response).to redirect_to group_song_censuses_path(group)
     end
