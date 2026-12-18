@@ -1,12 +1,12 @@
 [main]
 host = https://www.transifex.com
 
-[o:hitobito:p:hitobito_sbv:r:models-sbv]
+[o:hitobito:p:hitobito_sbv:r:4a1b3143a3d8cec19c9f81235abe46ca]
 file_filter = config/locales/models.sbv.<lang>.yml
 source_file = config/locales/models.sbv.de.yml
 source_lang = de
 
-[o:hitobito:p:hitobito_sbv:r:views-sbv]
+[o:hitobito:p:hitobito_sbv:r:05c8a87ac2cd18ef4bf583187f87b372]
 file_filter = config/locales/views.sbv.<lang>.yml
 source_file = config/locales/views.sbv.de.yml
 source_lang = de
