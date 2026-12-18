@@ -98,7 +98,7 @@ it:
       role_only_public: >
         Il ruolo %{role} nel gruppo %{group}può visionare solo dati pubblici (gruppi, eventi ed elenchi, nessuna altra persona).
   song_counts:
-    export_enqueued: "L'esportazione viene avviata in background e una volta completata, può essere scaricata dalla panoramica dei lavori: %{overview_link}"
+    export_enqueued: 'Export wird im Hintergrund gestartet und kann nach Fertigstellung auf der Übersicht "Exporte und Aufgaben" heruntergeladen werden: %{overview_link}'
 
   subscriber:
       group:
