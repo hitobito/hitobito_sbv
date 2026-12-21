@@ -192,7 +192,7 @@ fr:
         other: Groupes de travail
       group/verein_mitglieder:
         one: Membre
-        oter: Membres
+        other: Membres
       group/verein_kontakte:
         one: Contact
         many: Contacts

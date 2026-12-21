@@ -192,7 +192,7 @@ it:
         other: Gruppi di lavoro
       group/verein_mitglieder:
         one: Membro
-        oter: Membri
+        other: Membri
       group/verein_kontakte:
         one: Contatti
         many: Contatti
