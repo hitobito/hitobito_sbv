@@ -191,8 +191,8 @@ it:
         many: Gruppi di lavoro
         other: Gruppi di lavoro
       group/verein_mitglieder:
-        one: Membro
-        other: Membri
+        one: Mitglieder
+        other: Mitglieder
       group/verein_kontakte:
         one: Contatti
         many: Contatti
