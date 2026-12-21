@@ -191,8 +191,8 @@ fr:
         many: Groupes de travail
         other: Groupes de travail
       group/verein_mitglieder:
-        one: Membre
-        other: Membres
+        one: Mitglieder
+        other: Mitglieder
       group/verein_kontakte:
         one: Contact
         many: Contacts
