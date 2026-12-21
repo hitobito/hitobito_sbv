@@ -70,6 +70,10 @@ app.SongCounts = {
     counter.trigger('change')
     false
 
+  cancelNewSong: (e) ->
+    e.preventDefault()
+    $('.song-counts #new_song').hide()
+
   validate: (e) ->
     elm = $(e.target)
     count = parseInt(elm.val())
@@ -81,3 +85,4 @@ app.SongCounts = {
 $(document).on('click', '.inc_song_count', app.SongCounts.inc)
 $(document).on('click', '.dec_song_count', app.SongCounts.dec)
 $(document).on('change', '.count input', app.SongCounts.validate)
+$(document).on('click', '.cancel_new_song', app.SongCounts.cancelNewSong)

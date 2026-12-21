@@ -10,8 +10,7 @@
       .btn-toolbar
         = submit_button(f, nil)
         = link_to(ti(:"button.cancel"), '#',
-          class: 'link cancel',
-          onclick: "$('.song-counts #new_song').hide(); return false;")
+          class: 'link cancel cancel_new_song')
 
 = entry_form(buttons_top: false) do |f|
   #song-counts-form{data: {focus: params[:focus]}}

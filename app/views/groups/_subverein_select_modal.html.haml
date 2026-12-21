@@ -22,6 +22,6 @@
           - if groups.present?
             - disabled_text = entry.invoice_config.invalid? ? t('.invoice_config_invalid') : nil
             = submit_button(f, t('.submit'), data: { checkable: true }, disabled: disabled_text.present?, title: disabled_text)
-          = link_to(ti('button.cancel'), nil,
+          = link_to(ti('button.cancel'), '#',
             class: 'link cancel',
-            onclick: "event.preventDefault(); $('#subgroup-select').modal('hide')")
+            data: { bs_dismiss: 'modal' })
