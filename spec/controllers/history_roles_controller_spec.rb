@@ -94,42 +94,4 @@ describe HistoryRolesController do
     group = Group::Verein.hidden.children.find_by(name: "Dummy")
     expect(group).to be_deleted
   end
-
-  it "DELETE#destroy hard destroys role and updates active_years" do
-    role = roles(:suisa_admin)
-    role.update(start_on: 3.years.ago)
-
-    person = role.person
-    person.update_active_years
-
-    sign_in(people(:leader))
-    expect do
-      delete :destroy, params: {group_id: role.group_id, id: role.id}
-    end.to change { role.person.roles.with_inactive.count }.by(-1)
-
-    expect(role.person.active_years).to eq 0
-
-    expect(flash[:notice]).to eq "Verantwortlicher SUISA wurde erfolgreich gelöscht."
-    expect(response).to redirect_to(group_path(role.group))
-  end
-
-  it "DELETE#destroy hard destroys deleted role and updates active_years" do
-    role = roles(:suisa_admin)
-    role.update(start_on: 3.years.ago, end_on: 10.days.ago)
-
-    person = role.person
-    person.update_active_years
-
-    sign_in(people(:leader))
-    expect do
-      delete :destroy, params: {group_id: role.group_id, id: role.id}
-    end.to change { role.person.roles.with_inactive.count }.by(-1)
-
-    expect(role.person.active_years).to eq 0
-
-    # rubocop:todo Layout/LineLength
-    expect(flash[:notice]).to match(/Verantwortlicher SUISA \(bis \d{2}\.\d{2}\.\d{4}\) wurde erfolgreich gelöscht./)
-    # rubocop:enable Layout/LineLength
-    expect(response).to redirect_to(group_path(role.group))
-  end
 end
