@@ -24,19 +24,6 @@ class HistoryRolesController < ApplicationController
     redirect_to return_path(role.person)
   end
 
-  def destroy
-    role = Role.with_inactive.find(params[:id])
-    person = role.person
-    authorize!(:destroy, role)
-
-    if role.really_destroy!
-      person.update_active_years
-      flash[:notice] = I18n.t("crud.destroy.flash.success", model: role.to_s)
-
-      redirect_to return_path(person)
-    end
-  end
-
   private
 
   def group
